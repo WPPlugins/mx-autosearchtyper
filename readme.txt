@@ -1,12 +1,12 @@
 === MX AutoSearchTyper – Animated Search Placeholder ===
-Contributors: media-x
+Contributors: Media X
 Tags: search, search suggestions, typing animation, woocommerce, search analytics
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 9.0
 WC tested up to: 11.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,13 +162,13 @@ Its settings and statistics are deleted, unless you switch on Keep settings and 
 
 == Third-party materials ==
 
-Admin icons follow Lucide (https://lucide.dev), some of them derived from Feather.
-
-Lucide – ISC License. Copyright (c) 2026 Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-Feather (icons Lucide derives from it) – MIT License. Copyright (c) 2013-present Cole Bemis. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Admin icons: Lucide (https://lucide.dev), ISC License, and Feather, MIT License. Full texts: third-party-licenses.txt in the plugin.
 
 == Changelog ==
+
+= 1.0.1 =
+* Import takes files up to 8 MB (or up to the server's upload limit, if that is lower), so even very large exports can be imported.
+* A file that is too large, or that the server did not receive, gets a message of its own; a too large file is recognised before it is sent.
 
 = 1.0.0 =
 * First version.

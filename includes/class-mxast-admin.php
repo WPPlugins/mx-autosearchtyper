@@ -714,11 +714,14 @@ final class Admin {
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="mxast-import"><input type="hidden" name="action" value="mxast_import">';
 		wp_nonce_field( 'mxast_import' );
 		printf(
-			'<div class="mxast-dropzone"><input type="file" id="mxast-import-file" name="mxast_file" accept=".json,application/json" class="mxast-dropzone-input" aria-describedby="mxast-import-hint"><label for="mxast-import-file" class="mxast-dropzone-label">%s<span class="mxast-dropzone-title">%s</span><span class="mxast-dropzone-hint" id="mxast-import-hint">%s</span><span class="mxast-dropzone-file" data-none="%s" aria-live="polite">%s</span></label></div>',
+			'<div class="mxast-dropzone"><input type="file" id="mxast-import-file" name="mxast_file" accept=".json,application/json" data-max="%d" class="mxast-dropzone-input" aria-describedby="mxast-import-hint"><label for="mxast-import-file" class="mxast-dropzone-label">%s<span class="mxast-dropzone-title">%s</span><span class="mxast-dropzone-hint" id="mxast-import-hint">%s</span><span class="mxast-dropzone-file" data-none="%s" data-large="%s" aria-live="polite">%s</span></label></div>',
+			(int) Transfer::max_bytes(),
 			self::icon( 'upload', 'mxast-ico--lg' ), // phpcs:ignore WordPress.Security.EscapeOutput -- Fixed markup.
 			esc_html__( 'Choose a JSON file', 'mx-autosearchtyper' ),
-			esc_html__( 'or drop it here · exported from AutoSearchTyper · at most 512 KB', 'mx-autosearchtyper' ),
+			/* translators: %s: file size, such as 8 MB. */
+			esc_html( sprintf( __( 'or drop it here · exported from AutoSearchTyper · at most %s', 'mx-autosearchtyper' ), size_format( Transfer::max_bytes() ) ) ),
 			esc_attr__( 'No file chosen', 'mx-autosearchtyper' ),
+			esc_attr( Transfer::too_large() ),
 			esc_html__( 'No file chosen', 'mx-autosearchtyper' )
 		);
 		echo '<p class="mxast-import-actions"><button type="submit" class="button button-primary mxast-primary-button" id="mxast-import-submit" disabled>' . self::icon( 'upload' ) . esc_html__( 'Import', 'mx-autosearchtyper' ) . '</button></p></form>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Fixed icon markup.
@@ -743,10 +746,15 @@ final class Admin {
 		}
 		check_admin_referer( 'mxast_import' );
 		$file = $_FILES['mxast_file'] ?? null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only its upload path is read.
-		$json = is_array( $file ) && UPLOAD_ERR_OK === ( $file['error'] ?? null ) && is_uploaded_file( $file['tmp_name'] ) && filesize( $file['tmp_name'] ) <= Transfer::MAX_BYTES
-			? (string) file_get_contents( $file['tmp_name'] ) // phpcs:ignore WordPress.WP.AlternativeFunctions -- Uploaded file.
-			: '';
-		$doc = Transfer::validate( $json );
+		$error = is_array( $file ) ? ( $file['error'] ?? null ) : null;
+		$sent  = UPLOAD_ERR_OK === $error && is_uploaded_file( $file['tmp_name'] );
+		if ( in_array( $error, [ UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ], true ) || ( $sent && filesize( $file['tmp_name'] ) > Transfer::max_bytes() ) ) {
+			$doc = Transfer::too_large();
+		} elseif ( ! $sent ) {
+			$doc = __( 'The file could not be uploaded. Try again.', 'mx-autosearchtyper' );
+		} else {
+			$doc = Transfer::validate( (string) file_get_contents( $file['tmp_name'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Uploaded file.
+		}
 		if ( is_string( $doc ) ) {
 			$notice = [ 'error', __( 'Nothing was imported.', 'mx-autosearchtyper' ) . ' ' . $doc ];
 		} else {

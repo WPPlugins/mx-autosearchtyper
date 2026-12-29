@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          MX AutoSearchTyper – Animated Search Placeholder
  * Description:          Types example searches into the search field placeholder: phrases per page, category, brand and language, with privacy-friendly search analytics.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.5
  * Requires PHP:         8.0
  * WC requires at least: 9.0
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MXAST_VERSION', '1.0.0' );
+define( 'MXAST_VERSION', '1.0.1' );
 define( 'MXAST_FILE', __FILE__ );
 define( 'MXAST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MXAST_URL', plugin_dir_url( __FILE__ ) );

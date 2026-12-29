@@ -13,7 +13,17 @@ defined( 'ABSPATH' ) || exit;
 final class Transfer {
 
 	const SCHEMA    = 1;
-	const MAX_BYTES = 524288;
+	const MAX_BYTES = 8388608; // Above the largest usual export: 52 lists of 50 phrases and 100,000 slugs.
+
+	/** The largest file the import takes: MAX_BYTES, or the server's upload limit when that is lower. */
+	public static function max_bytes() : int {
+		return min( self::MAX_BYTES, (int) wp_max_upload_size() ?: self::MAX_BYTES ); // 0 = no limit.
+	}
+
+	public static function too_large() : string {
+		/* translators: %s: file size, such as 8 MB. */
+		return sprintf( __( 'The file is larger than %s.', 'mx-autosearchtyper' ), size_format( self::max_bytes() ) );
+	}
 
 	/** The export document for the stored settings. */
 	public static function export( array $s ) : array {
@@ -56,8 +66,8 @@ final class Transfer {
 		if ( '' === trim( $json ) ) {
 			return __( 'The file is empty.', 'mx-autosearchtyper' );
 		}
-		if ( strlen( $json ) > self::MAX_BYTES ) {
-			return __( 'The file is larger than 512 KB.', 'mx-autosearchtyper' );
+		if ( strlen( $json ) > self::max_bytes() ) {
+			return self::too_large();
 		}
 		$doc = json_decode( $json, true, 8 );
 		$raw = json_decode( $json, false, 8 ); // Tells a list from an object: both decode to an array above.

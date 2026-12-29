@@ -127,9 +127,10 @@
 		var submit = d.getElementById( 'mxast-import-submit' );
 		var chosen = function () {
 			var f = file.files && file.files[ 0 ];
-			label.textContent = f ? f.name : label.dataset.none;
-			zone.classList.toggle( 'has-file', !! f );
-			submit.disabled = ! f;
+			var large = f && f.size > Number( file.dataset.max ); // Past PHP's post_max_size the server would answer with an empty page.
+			label.textContent = f ? ( large ? label.dataset.large : f.name ) : label.dataset.none;
+			zone.classList.toggle( 'has-file', !! f && ! large );
+			submit.disabled = ! f || large;
 		};
 		file.addEventListener( 'change', chosen );
 		[ 'dragenter', 'dragover' ].forEach( function ( type ) {
