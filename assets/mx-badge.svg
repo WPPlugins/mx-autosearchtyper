@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+	<!-- Media X MX badge, reproduced from MX Trust Strip for WooCommerce (GPLv2 or later). Bundled locally; no runtime dependency. -->
+	<title>MX</title>
+	<rect x="2" y="2" width="60" height="60" rx="18" fill="#0d2032"/>
+	<path fill="#fff" d="M10 20h6.5l6.5 13.1L29.5 20H36v24h-6V31.1l-4.6 9.4h-4.8L16 31.1V44h-6V20Zm25.5 0h7.1l4.7 7.8L52 20h7.1l-8.2 12 8.4 12h-7.2l-4.8-7.8-4.8 7.8h-7.2l8.4-12-8.2-12Z"/>
+</svg>
